@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "events": [
     {
       "id": "hana-yearend-draw",
@@ -42,20 +42,6 @@
       "quick": true,
       "pick": true,
       "url": "https://www.dailian.co.kr/news/view/1726126/%EC%99%B8%EC%8B%9D-%EC%8A%A4%ED%82%A4%EC%9E%A5%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EA%B9%8C%EC%A7%80%ED%86%B5%EC%8B%A0-3%EC%82%AC-12-2026"
-    },
-    {
-      "id": "woori-wish-2027",
-      "cat": "bank",
-      "catLabel": "은행",
-      "org": "우리은행",
-      "title": "2027 소원 이뤄질 거양",
-      "benefit": "WON기업에서 2027년 소원 고르고 선물 응모하기",
-      "cond": "기업 고객 · WON기업 앱 참여",
-      "end": "2026-12-24",
-      "type": "추첨",
-      "quick": true,
-      "pick": false,
-      "url": "https://spot.wooribank.com/pot/Dream?cc=c003075%3Ac003076&withyou=EVEVT0001"
     },
     {
       "id": "oy-random-90",
