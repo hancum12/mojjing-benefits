@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="모찡이 챙겨 주는 은행·카드·통신사·생활 혜택 보따리 — 오늘 놓치기 전에 확인하세요!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<meta name="theme-color" content="#FFF9F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181311" media="(prefers-color-scheme: dark)">
+<title>모찡의 혜택 보따리</title>
+<style>
+:root {
+  --ground: #FFF9F2;
+  --surface: #FFFFFF;
+  --soft: #F7EFE5;
+  --ink: #2B211B;
+  --muted: #6F5D52;
+  --faint: #A08D80;
+  --accent: #FF6B4A;
+  --accent-soft: #FFEBE5;
+  --on-accent: #FFFFFF;
+  --red: #DC383A;
+  --red-soft: #FFE7E8;
+  --amber: #AE6200;
+  --amber-soft: #FFF1CC;
+  --green: #147A4B;
+  --green-soft: #E1F6EB;
+  --blue: #225AC7;
+  --blue-soft: #E7F1FF;
+  --purple: #6B3EC8;
+  --purple-soft: #F2EBFF;
+  --shadow: 0 8px 22px rgba(120, 68, 30, 0.08);
+  --shadow-lg: 0 14px 36px rgba(100, 50, 20, 0.14);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #181311;
+    --surface: #251E1A;
+    --soft: #332924;
+    --ink: #FFF5EC;
+    --muted: #CBB7A9;
+    --faint: #8C796C;
+    --accent: #FF8062;
+    --accent-soft: rgba(255, 128, 98, 0.2);
+    --on-accent: #181311;
+    --red: #FF7B7D;
+    --red-soft: rgba(255, 107, 110, 0.2);
+    --amber: #F5BA51;
+    --amber-soft: rgba(245, 186, 81, 0.2);
+    --green: #58D89A;
+    --green-soft: rgba(88, 216, 154, 0.2);
+    --blue: #7AB0FF;
+    --blue-soft: rgba(122, 176, 255, 0.2);
+    --purple: #BB9EFF;
+    --purple-soft: rgba(187, 158, 255, 0.2);
+    --shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.42);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding: 12px 0 calc(86px + env(safe-area-inset-bottom));
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Top bar */
+.topbar {
+  padding: 6px 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  object-fit: cover;
+  background: #FF9E6D;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(255, 107, 74, 0.25);
+}
+.brand-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 21px;
+  line-height: 1.1;
+}
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.stamp-pill {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Section headers */
+.sec {
+  margin-top: 18px;
+}
+.sec:first-of-type { margin-top: 6px; }
+.sec-head {
+  padding: 0 16px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sec-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 19px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sec-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Horizontal swipe rails */
+.rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2px 16px 12px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.rail::-webkit-scrollbar { display: none; }
+
+/* Featured 모찡 PICK card */
+.pick-card {
+  flex: 0 0 85%;
+  max-width: 340px;
+  scroll-snap-align: start;
+  border-radius: 26px;
+  padding: 18px;
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 186px;
+  box-shadow: var(--shadow-lg);
+  border: 0;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 140ms ease-out;
+}
+.pick-card:active { transform: scale(0.97); }
+.pick-0 { background: linear-gradient(135deg, #FF7B54 0%, #FFB26B 100%); }
+.pick-1 { background: linear-gradient(135deg, #5C7CFA 0%, #748FFC 100%); }
+.pick-2 { background: linear-gradient(135deg, #20C997 0%, #38D9A9 100%); }
+.pick-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pick-tag {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.pick-dday {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.pick-org {
+  margin-top: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+.pick-title {
+  margin: 4px 0 0;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.pick-benefit {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  opacity: 0.95;
+}
+.pick-mascot {
+  position: absolute;
+  right: -10px;
+  bottom: -12px;
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  opacity: 0.28;
+  pointer-events: none;
+  object-fit: cover;
+}
+.pick-footer {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* Compact square swipe tiles */
+.tile {
+  flex: 0 0 156px;
+  scroll-snap-align: start;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 14px 13px 13px;
+  box-shadow: var(--shadow);
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 158px;
+  position: relative;
+  transition: transform 130ms ease-out, opacity 140ms ease-out;
+}
+.tile:active { transform: scale(0.95); }
+.tile.is-done { opacity: 0.56; }
+.tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.tile-dday {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+.d-hot { background: var(--red-soft); color: var(--red); }
+.d-norm { background: var(--amber-soft); color: var(--amber); }
+.tile-mark {
+  font-size: 14px;
+}
+.tile-org {
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.tile-title {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tile.is-done .tile-title { text-decoration: line-through; }
+.tile-type {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.type-pill {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+.c-bank { background: var(--blue-soft); color: var(--blue); }
+.c-card { background: var(--purple-soft); color: var(--purple); }
+.c-tel { background: var(--green-soft); color: var(--green); }
+.c-life { background: var(--soft); color: var(--ink); }
+.done-dot {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Saved / Done vertical compact list */
+.vlist {
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 700px) {
+  .vlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.vrow {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow);
+  border: 0;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+.vrow:active { transform: scale(0.98); }
+.vrow-left { min-width: 0; }
+.vrow-org { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.vrow-title { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+.empty-box {
+  margin: 12px 16px;
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 34px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.empty-box img {
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  object-fit: cover;
+  margin-bottom: 10px;
+  background: #FF9E6D;
+}
+
+/* Footer note */
+.foot-note {
+  padding: 18px 18px 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: center;
+}
+/* Bottom nav */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  width: min(360px, calc(100% - 28px));
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  border-radius: 999px;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  z-index: 20;
+}
+.nav-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 140ms ease-out, color 140ms ease-out;
+}
+.nav-btn.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Bottom sheet modal */
+.sheet-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 14, 10, 0.45);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+}
+.sheet-bg.open { display: flex; }
+.sheet {
+  width: min(520px, 100%);
+  background: var(--surface);
+  border-radius: 28px 28px 0 0;
+  padding: 12px 20px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.sheet-grab {
+  width: 42px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--soft);
+  margin: 0 auto 4px;
+}
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.sheet-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sheet-close {
+  appearance: none;
+  border: 0;
+  background: var(--soft);
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sheet-org {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.sheet-title {
+  margin: 3px 0 0;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.sheet-benefit {
+  background: var(--ground);
+  border-radius: 16px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.48;
+}
+.sheet-cond {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.sheet-tip {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+  line-height: 1.45;
+}
+.sheet-actions {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+.s-star {
+  appearance: none;
+  border: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--soft);
+  color: var(--faint);
+  font-size: 20px;
+  cursor: pointer;
+}
+.s-star.on {
+  background: var(--amber-soft);
+  color: #E29700;
+}
+.s-check {
+  appearance: none;
+  border: 0;
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.s-check.done {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.s-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <div class="brand">
+      <img src="mojjing_hero.png" alt="모찡">
+      <div>
+        <div class="brand-title">모찡의 혜택 보따리</div>
+        <div class="brand-sub" id="brandSub">12월 24일 (목) · 연말 17건</div>
+      </div>
+    </div>
+    <div class="stamp-pill" id="stampPill">도장 0 / 17</div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="foot-note">
+    <div>공개 안내 페이지 기준 요약 · 실제 응모는 각 공식 앱/웹에서 직접 진행(비밀번호 불필요). 조기 종료·조건은 공식 안내를 확인하세요.</div>
+  </footer>
+</div>
+
+<nav class="bottom-nav" aria-label="탭">
+  <button class="nav-btn active" data-tab="home">🏠 홈</button>
+  <button class="nav-btn" data-tab="star">💛 찜함</button>
+  <button class="nav-btn" data-tab="done">✅ 챙김</button>
+</nav>
+
+<div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-label="혜택 상세">
+  <div class="sheet" id="sheetContent"></div>
+</div>
+
+<script>
+/* 모찡의 혜택 보따리 — data/events.json을 불러오고, 실패하면 내장 목록으로 동작 */
+const FALLBACK_EVENTS = [
+  {"id": "hana-yearend-draw", "cat": "bank", "catLabel": "은행", "org": "하나은행", "title": "[놀이터] 100% 당첨 연말 선물 뽑기", "benefit": "매주 투썸 스초생(300명)·운세쿠폰(1,000명)·랜덤캐시", "cond": "하나원큐 놀이터 구독·돈통 보유 · 3주차(~12/27)", "end": "2026-12-27", "type": "100% 당첨", "quick": true, "pick": true, "url": "https://hanabank.com/cont/news/news02/1529884_115431.jsp"},
+  {"id": "hana-card-br50", "cat": "card", "catLabel": "카드", "org": "하나카드", "title": "배스킨라빈스 50% 할인", "benefit": "배스킨라빈스 결제할 때 반값(50%) 할인!", "cond": "하나카드 행사 목록 기준 · 대상 카드 확인", "end": "2026-12-25", "type": "즉시할인", "quick": true, "pick": true, "url": "https://cardmatch.kr/events"},
+  {"id": "kt-daldal-dec", "cat": "tel", "catLabel": "통신", "org": "KT", "title": "12월 달.달.혜택 (파바·도미노·스벅)", "benefit": "파바·뚜레쥬르 4천원 / 도미노 50% / 스벅 1+1", "cond": "KT멤버십 앱 선착순 쿠폰 (조기 소진 유의)", "end": "2026-12-31", "type": "선착순 쿠폰", "quick": true, "pick": true, "url": "https://www.dailian.co.kr/news/view/1726126/%EC%99%B8%EC%8B%9D-%EC%8A%A4%ED%82%A4%EC%9E%A5%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EA%B9%8C%EC%A7%80%ED%86%B5%EC%8B%A0-3%EC%82%AC-12-2026"},
+  {"id": "woori-wish-2027", "cat": "bank", "catLabel": "은행", "org": "우리은행", "title": "2027 소원 이뤄질 거양", "benefit": "WON기업에서 2027년 소원 고르고 선물 응모하기", "cond": "기업 고객 · WON기업 앱 참여", "end": "2026-12-24", "type": "추첨", "quick": true, "pick": false, "url": "https://spot.wooribank.com/pot/Dream?cc=c003075%3Ac003076&withyou=EVEVT0001"},
+  {"id": "oy-random-90", "cat": "life", "catLabel": "생활", "org": "올리브영", "title": "최대 90% 쿠폰 뽑기", "benefit": "앱에서 최대 90% 할인 쿠폰 랜덤 뽑기!", "cond": "올리브영 앱 이벤트 · 12/21~12/25", "end": "2026-12-25", "type": "100% 쿠폰", "quick": true, "pick": false, "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do?t_click=GNB&t_gnb_type=%EC%9D%B4%EB%B2%A4%ED%8A%B8&t_page=&t_swiping_type=N"},
+  {"id": "oy-giftcard-1000", "cat": "life", "catLabel": "생활", "org": "올리브영", "title": "기프트카드 1천원 100% 지급", "benefit": "조건 맞추면 기프트카드 1,000원 전원 증정", "cond": "올리브영 앱 이벤트 · 12/14~12/31", "end": "2026-12-31", "type": "100% 지급", "quick": true, "pick": false, "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do?t_click=GNB&t_gnb_type=%EC%9D%B4%EB%B2%A4%ED%8A%B8&t_page=&t_swiping_type=N"},
+  {"id": "hana-check-dec", "cat": "bank", "catLabel": "은행", "org": "하나은행", "title": "[놀이터] 12월 출석체크", "benefit": "750명 추첨 이디야 씨앗호떡 (도장 많을수록↑)", "cond": "만 14세 이상 · 하루 3초 꾹 눌러 도장 찍기", "end": "2026-12-31", "type": "추첨", "quick": true, "pick": false, "url": "https://www.hanabank.com/cont/news/news02/1529760_115431.jsp"},
+  {"id": "woori-tdf-bbq", "cat": "bank", "catLabel": "은행", "org": "우리은행", "title": "키우자, 굴리자 TDF", "benefit": "선착순 2,500명 BBQ 치킨 한 마리!", "cond": "퇴직연금 TDF 가입 조건 · 조기 마감 유의", "end": "2026-12-31", "type": "선착순", "quick": false, "pick": false, "url": "https://spot.wooribank.com/pot/Dream?cc=c003075%3Ac003076&withyou=EVEVT0001"},
+  {"id": "jb-festa", "cat": "bank", "catLabel": "은행", "org": "전북은행", "title": "JB카드 올 한해도, 고마워요 페스타", "benefit": "연말 고객 감사 캐시백·경품 페스타", "cond": "전북은행 공식 이벤트 · 12/07~12/31", "end": "2026-12-31", "type": "응모·추첨", "quick": true, "pick": false, "url": "https://www.jbbank.co.kr/commonevents.act"},
+  {"id": "shinhan-autopay", "cat": "card", "catLabel": "카드", "org": "신한카드", "title": "생활요금 자동납부 캐시백 + 100만원 추첨", "benefit": "신규 자동납부 시 5천원 캐시백 & 100만원 경품", "cond": "신한 개인카드 · 12월 응모 및 납부 조건 확인", "end": "2026-12-31", "type": "캐시백", "quick": false, "pick": false, "url": "https://www.getggulggeok.com/monthly/2026-12"},
+  {"id": "hyundai-twosome-m60", "cat": "card", "catLabel": "카드", "org": "현대카드", "title": "투썸하트 앱 M포인트 60% 사용", "benefit": "투썸오더·케이크 예약 시 60% M포인트 차감", "cond": "오프라인 매장은 50% · 대상 현대카드", "end": "2026-12-31", "type": "즉시할인", "quick": true, "pick": false, "url": "https://pocketrich.kr/december-2026-card-benefits-comparison/"},
+  {"id": "nh-cvs-bundle", "cat": "card", "catLabel": "카드", "org": "NH농협카드", "title": "12월 편의점 4사 결제 혜택", "benefit": "CU 안주 40% · GS25 미니케이크 1+1 · 세븐 와인 30%", "cond": "NH 개인카드(BC 제외) · 간편결제 제외 유의", "end": "2026-12-31", "type": "즉시할인", "quick": false, "pick": false, "url": "https://sallim24.com/december-convenience-store-card-discounts/"},
+  {"id": "lgu-santa-pay", "cat": "tel", "catLabel": "통신", "org": "LG U+", "title": "산타가 두고 간 휴대폰결제 보너스", "benefit": "10만원 이상 결제 시 최대 10% 청구할인", "cond": "12/24 오늘 오픈 · LG U+ 공식 응모 필수", "end": "2026-12-31", "type": "청구할인", "quick": true, "pick": false, "url": "https://www.lguplus.com/benefit-event/ongoing"},
+  {"id": "lgu-ai-sub-5k", "cat": "tel", "catLabel": "통신", "org": "LG U+", "title": "첫 AI/콘텐츠 구독 최대 5천원 할인", "benefit": "ChatGPT·Gemini·유튜브 프리미엄 등 최대 5천원 할인", "cond": "신규 휴대폰결제 건 · 응모 필수 · 27년 1월 차감", "end": "2026-12-31", "type": "청구할인", "quick": false, "pick": false, "url": "https://www.lguplus.com/benefit-event/ongoing/82633"},
+  {"id": "lgu-uplusone-check", "cat": "tel", "catLabel": "통신", "org": "LG U+", "title": "12월 U+one 앱 출석체크", "benefit": "10일 이상 출석하면 자동으로 선물 응모!", "cond": "U+one 앱 내 매일 1탭 출석", "end": "2026-12-31", "type": "추첨", "quick": true, "pick": false, "url": "https://www.lguplus.com/benefit-event/ongoing"},
+  {"id": "skt-merry-tmas", "cat": "tel", "catLabel": "통신", "org": "SKT", "title": "Wish Your Galaxy Merry T-Mas!", "benefit": "T다이렉트샵 30만원권 추첨 · 매장 미션 네이버페이 1만P", "cond": "갤럭시 기능 체험 미션 · 1/6 당첨 발표", "end": "2026-12-31", "type": "추첨+확정", "quick": true, "pick": false, "url": "https://www.itdaily.kr/news/articleView.html?idxno=243463"},
+  {"id": "seven-chicken-8k", "cat": "life", "catLabel": "생활", "org": "세븐일레븐", "title": "크리스마스 치킨 홈파티 8천원대", "benefit": "옛날통닭 2천원 + 당일픽업 2천원 추가 할인!", "cond": "12/24~12/31 · 세븐앱 당일픽업 + 네이버페이 중복", "end": "2026-12-31", "type": "즉시할인", "quick": false, "pick": false, "url": "https://www.yna.co.kr/view/AKR20261221017600030"}
+];
+
+/* ── 날짜 계산 (Asia/Seoul 기준, D-day는 여기서 직접 계산) ── */
+const KST_TZ = "Asia/Seoul";
+const DAY_MS = 86400000;
+
+function kstDateStr(d = new Date()) {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: KST_TZ, year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(d);
+  } catch (err) {
+    return new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+}
+function dateToUtc(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").slice(0, 10));
+  return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+}
+function ddayFromEnd(end) {
+  const today = dateToUtc(kstDateStr());
+  const due = dateToUtc(end);
+  if (today === null || due === null) return null;
+  return Math.round((due - today) / DAY_MS);
+}
+function kstTodayLabel() {
+  const [y, m, d] = kstDateStr().split("-").map(Number);
+  const wd = ["일", "월", "화", "수", "목", "금", "토"][new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${m}월 ${d}일 (${wd})`;
+}
+
+/* ── 공통 유틸 ── */
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => (
+  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+));
+function safeUrl(u) {
+  try {
+    const p = new URL(String(u), location.href);
+    return (p.protocol === "https:" || p.protocol === "http:") ? p.href : "#";
+  } catch (err) {
+    return "#";
+  }
+}
+function normalizeEvents(list) {
+  const seen = new Set();
+  const out = [];
+  (Array.isArray(list) ? list : []).forEach(raw => {
+    if (!raw || typeof raw !== "object" || !raw.id || !raw.end) return;
+    const id = String(raw.id);
+    if (seen.has(id)) return;
+    const dday = ddayFromEnd(raw.end);
+    if (dday === null || dday < 0) return; // 마감된 혜택은 화면에서 숨김
+    seen.add(id);
+    out.push({
+      id,
+      cat: ["bank", "card", "tel", "life"].includes(raw.cat) ? raw.cat : "life",
+      catLabel: String(raw.catLabel || "생활"),
+      org: String(raw.org || ""),
+      title: String(raw.title || ""),
+      benefit: String(raw.benefit || ""),
+      cond: String(raw.cond || ""),
+      end: String(raw.end).slice(0, 10),
+      type: String(raw.type || ""),
+      quick: !!raw.quick,
+      pick: !!raw.pick,
+      url: safeUrl(raw.url),
+      dday
+    });
+  });
+  return out;
+}
+
+/* ── 상태 ── */
+let EVENTS = normalizeEvents(FALLBACK_EVENTS);
+let activeTab = "home";
+let openId = null;
+
+const lsGet = k => { try { return localStorage.getItem(k); } catch (err) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (err) {} };
+const lsDel = k => { try { localStorage.removeItem(k); } catch (err) {} };
+const doneKey = id => `done:${id}`;
+const starKey = id => `star:${id}`;
+const isDone = id => lsGet(doneKey(id)) === "1";
+const isStar = id => lsGet(starKey(id)) === "1";
+const catCls = c => c === "bank" ? "c-bank" : c === "card" ? "c-card" : c === "tel" ? "c-tel" : "c-life";
+const ddayText = d => d === 0 ? "오늘 마감!" : `D-${d}`;
+
+function tileHtml(e) {
+  const done = isDone(e.id);
+  const star = isStar(e.id);
+  return `
+    <button class="tile ${done ? "is-done" : ""}" data-open="${esc(e.id)}">
+      <div>
+        <div class="tile-top">
+          <span class="tile-dday ${e.dday <= 3 ? "d-hot" : "d-norm"}">${ddayText(e.dday)}</span>
+          <span class="tile-mark">${star ? "💛" : done ? "✅" : ""}</span>
+        </div>
+        <div class="tile-org">${esc(e.org)}</div>
+        <div class="tile-title">${esc(e.title)}</div>
+      </div>
+      <div class="tile-type">
+        <span class="type-pill ${catCls(e.cat)}">${esc(e.type)}</span>
+        ${e.quick ? `<span>⚡1분</span>` : ""}
+      </div>
+    </button>
+  `;
+}
+
+function renderHome() {
+  if (!EVENTS.length) {
+    return `
+      <section class="sec">
+        <div class="empty-box">
+          <img src="mojjing_hero.png" alt="모찡">
+          <div>지금은 챙길 혜택이 없어요.<br>새 혜택이 준비되면 다시 보따리를 열어 볼게요!</div>
+        </div>
+      </section>
+    `;
+  }
+  const picks = EVENTS.filter(e => e.pick);
+  const urgent = EVENTS.filter(e => e.dday <= 3).sort((a, b) => a.dday - b.dday);
+  const shelves = [
+    { key: "bank", label: "🏦 은행 혜택", hint: "옆으로 밀어 보기" },
+    { key: "card", label: "💳 카드 혜택", hint: "즉시할인·캐시백" },
+    { key: "tel",  label: "📱 통신사 혜택", hint: "SKT·KT·LG U+" },
+    { key: "life", label: "🏪 생활·편의", hint: "올리브영·편의점" }
+  ];
+
+  return `
+    ${picks.length ? `
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">🔥 모찡이 뽑은 오늘의 PICK</h2>
+        <span class="sec-hint">옆으로 쓱쓱</span>
+      </div>
+      <div class="rail">
+        ${picks.map((e, i) => `
+          <button class="pick-card pick-${i % 3}" data-open="${esc(e.id)}">
+            <div>
+              <div class="pick-badge-row">
+                <span class="pick-tag">모찡 추천 #${i + 1}</span>
+                <span class="pick-dday">${ddayText(e.dday)}</span>
+              </div>
+              <div class="pick-org">${esc(e.org)} · ${esc(e.type)}</div>
+              <div class="pick-title">${esc(e.title)}</div>
+              <div class="pick-benefit">${esc(e.benefit)}</div>
+            </div>
+            <div class="pick-footer">
+              <span>${isDone(e.id) ? "✅ 챙김 완료!" : "눌러서 자세히 보기"}</span>
+              <span>→</span>
+            </div>
+            <img class="pick-mascot" src="mojjing_hero.png" alt="">
+          </button>
+        `).join("")}
+      </div>
+    </section>` : ""}
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">⏰ 놓치기 전에! (D-3)</h2>
+        <span class="sec-hint">${urgent.length}건</span>
+      </div>
+      <div class="rail">${urgent.length ? urgent.map(tileHtml).join("") : `<div class="sec-hint" style="padding:6px 2px">지금은 임박한 혜택이 없어요.</div>`}</div>
+    </section>
+
+    ${shelves.map(s => {
+      const list = EVENTS.filter(e => e.cat === s.key);
+      if (!list.length) return "";
+      return `
+        <section class="sec">
+          <div class="sec-head">
+            <h2 class="sec-title">${s.label}</h2>
+            <span class="sec-hint">${s.hint}</span>
+          </div>
+          <div class="rail">${list.map(tileHtml).join("")}</div>
+        </section>
+      `;
+    }).join("")}
+  `;
+}
+
+function renderList(mode) {
+  const list = EVENTS.filter(e => mode === "star" ? isStar(e.id) : isDone(e.id));
+  const heading = mode === "star" ? "💛 모찡 찜한 보따리" : "✅ 내가 챙긴 혜택";
+  if (!list.length) {
+    return `
+      <section class="sec">
+        <div class="sec-head"><h2 class="sec-title">${heading}</h2></div>
+        <div class="empty-box">
+          <img src="mojjing_hero.png" alt="모찡">
+          <div>${mode === "star" ? "아직 찜한 혜택이 없어요.<br>홈에서 카드를 눌러 ★를 켜 보세요!" : "아직 챙긴 혜택이 없어요.<br>참여하고 나서 모찡 도장을 찍어 보세요!"}</div>
+        </div>
+      </section>
+    `;
+  }
+  return `
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">${heading}</h2>
+        <span class="sec-hint">${list.length}건</span>
+      </div>
+      <div class="vlist">
+        ${list.map(e => `
+          <button class="vrow" data-open="${esc(e.id)}">
+            <div class="vrow-left">
+              <div class="vrow-org">${esc(e.org)} · ${ddayText(e.dday)} · ${esc(e.type)}</div>
+              <div class="vrow-title">${esc(e.title)}</div>
+            </div>
+            <span class="type-pill ${catCls(e.cat)}">${mode === "done" ? "도장 ✓" : "열기"}</span>
+          </button>
+        `).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function renderSheet() {
+  const bg = document.getElementById("sheetBg");
+  if (!openId) {
+    bg.classList.remove("open");
+    return;
+  }
+  const e = EVENTS.find(x => x.id === openId);
+  if (!e) {
+    openId = null;
+    bg.classList.remove("open");
+    return;
+  }
+  const done = isDone(e.id);
+  const star = isStar(e.id);
+  document.getElementById("sheetContent").innerHTML = `
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div class="sheet-badges">
+        <span class="tile-dday ${e.dday <= 3 ? "d-hot" : "d-norm"}">${ddayText(e.dday)}</span>
+        <span class="type-pill ${catCls(e.cat)}">${esc(e.catLabel)}</span>
+        <span class="type-pill c-life">${esc(e.type)}</span>
+        ${e.quick ? `<span class="type-pill c-life">⚡ 1분 컷</span>` : ""}
+      </div>
+      <button class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
+    </div>
+    <div>
+      <div class="sheet-org">${esc(e.org)} · ~${esc(e.end.slice(5).replace("-", "/"))} 마감</div>
+      <h3 class="sheet-title">${esc(e.title)}</h3>
+    </div>
+    <div class="sheet-benefit">${esc(e.benefit)}</div>
+    <div class="sheet-cond">참여 조건: ${esc(e.cond)}</div>
+    <div class="sheet-tip">💡 로그인이 필요한 이벤트는 아래 버튼으로 <b>공식 앱/웹</b>에 이동해 본인 기기에서 직접 참여하면 안전해요!</div>
+    <div class="sheet-actions">
+      <button class="s-star ${star ? "on" : ""}" id="sStar" aria-label="찜하기">${star ? "★" : "☆"}</button>
+      <button class="s-check ${done ? "done" : ""}" id="sCheck">${done ? "챙김 완료 ✓" : "도장 쾅!"}</button>
+      <a class="s-link" href="${esc(e.url)}" target="_blank" rel="noopener">참여하기 →</a>
+    </div>
+  `;
+  bg.classList.add("open");
+  document.getElementById("sheetClose").onclick = () => { openId = null; renderSheet(); };
+  document.getElementById("sStar").onclick = () => {
+    if (isStar(e.id)) lsDel(starKey(e.id));
+    else lsSet(starKey(e.id), "1");
+    render();
+    renderSheet();
+  };
+  document.getElementById("sCheck").onclick = () => {
+    if (isDone(e.id)) lsDel(doneKey(e.id));
+    else lsSet(doneKey(e.id), "1");
+    render();
+    renderSheet();
+  };
+}
+
+function bindOpeners() {
+  document.querySelectorAll("[data-open]").forEach(el => {
+    el.addEventListener("click", () => {
+      openId = el.dataset.open;
+      renderSheet();
+    });
+  });
+}
+
+function render() {
+  const doneCount = EVENTS.filter(e => isDone(e.id)).length;
+  document.getElementById("stampPill").textContent = `도장 ${doneCount} / ${EVENTS.length}`;
+  document.getElementById("brandSub").textContent = `${kstTodayLabel()} · 연말 ${EVENTS.length}건`;
+  document.getElementById("app").innerHTML = activeTab === "home" ? renderHome() : renderList(activeTab);
+  bindOpeners();
+}
+
+/* data/events.json을 불러와 최신 목록으로 갱신 (실패하면 내장 목록 유지) */
+async function loadEvents() {
+  try {
+    const res = await fetch("./data/events.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data || !Array.isArray(data.events)) throw new Error("events 배열이 없습니다");
+    EVENTS = normalizeEvents(data.events);
+    if (openId && !EVENTS.some(e => e.id === openId)) openId = null;
+    render();
+    renderSheet();
+  } catch (err) {
+    console.warn("[모찡] data/events.json을 불러오지 못해 내장 목록으로 표시합니다.", err);
+  }
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+document.getElementById("sheetBg").addEventListener("click", ev => {
+  if (ev.target.id === "sheetBg") {
+    openId = null;
+    renderSheet();
+  }
+});
+
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Escape" && openId) {
+    openId = null;
+    renderSheet();
+  }
+});
+
+render();       // 내장 목록으로 즉시 표시
+loadEvents();   // 최신 data/events.json으로 갱신
+</script>
+</body>
+</html>
