@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "events": [
     {
       "id": "hana-yearend-draw",
@@ -16,20 +16,6 @@
       "url": "https://hanabank.com/cont/news/news02/1529884_115431.jsp"
     },
     {
-      "id": "hana-card-br50",
-      "cat": "card",
-      "catLabel": "카드",
-      "org": "하나카드",
-      "title": "배스킨라빈스 50% 할인",
-      "benefit": "배스킨라빈스 결제할 때 반값(50%) 할인!",
-      "cond": "하나카드 행사 목록 기준 · 대상 카드 확인",
-      "end": "2026-12-25",
-      "type": "즉시할인",
-      "quick": true,
-      "pick": true,
-      "url": "https://cardmatch.kr/events"
-    },
-    {
       "id": "kt-daldal-dec",
       "cat": "tel",
       "catLabel": "통신",
@@ -42,20 +28,6 @@
       "quick": true,
       "pick": true,
       "url": "https://www.dailian.co.kr/news/view/1726126/%EC%99%B8%EC%8B%9D-%EC%8A%A4%ED%82%A4%EC%9E%A5%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EA%B9%8C%EC%A7%80%ED%86%B5%EC%8B%A0-3%EC%82%AC-12-2026"
-    },
-    {
-      "id": "oy-random-90",
-      "cat": "life",
-      "catLabel": "생활",
-      "org": "올리브영",
-      "title": "최대 90% 쿠폰 뽑기",
-      "benefit": "앱에서 최대 90% 할인 쿠폰 랜덤 뽑기!",
-      "cond": "올리브영 앱 이벤트 · 12/21~12/25",
-      "end": "2026-12-25",
-      "type": "100% 쿠폰",
-      "quick": true,
-      "pick": false,
-      "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do?t_click=GNB&t_gnb_type=%EC%9D%B4%EB%B2%A4%ED%8A%B8&t_page=&t_swiping_type=N"
     },
     {
       "id": "oy-giftcard-1000",
