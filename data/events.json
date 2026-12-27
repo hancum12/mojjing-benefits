@@ -1,20 +1,6 @@
 {
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "events": [
-    {
-      "id": "hana-yearend-draw",
-      "cat": "bank",
-      "catLabel": "은행",
-      "org": "하나은행",
-      "title": "[놀이터] 100% 당첨 연말 선물 뽑기",
-      "benefit": "매주 투썸 스초생(300명)·운세쿠폰(1,000명)·랜덤캐시",
-      "cond": "하나원큐 놀이터 구독·돈통 보유 · 3주차(~12/27)",
-      "end": "2026-12-27",
-      "type": "100% 당첨",
-      "quick": true,
-      "pick": true,
-      "url": "https://hanabank.com/cont/news/news02/1529884_115431.jsp"
-    },
     {
       "id": "kt-daldal-dec",
       "cat": "tel",
